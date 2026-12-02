@@ -1,0 +1,16 @@
+appId: dev.localmodelbridge.app
+productName: Local Model Bridge
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+  - LICENSE
+  - README.md
+  - PROTOCOL.md
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

@@ -1,0 +1,256 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1d222c;
+  --text: #e8ecf3;
+  --muted: #8b95a7;
+  --line: #2a3140;
+  --accent: #4f8cff;
+  --ok: #37c98b;
+  --warn: #f0b54a;
+  --danger: #ef6a6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 20% -10%, #1b2433 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family:
+    "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 7px 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+button:hover {
+  border-color: #3b465c;
+  background: #232a36;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+button.danger {
+  border-color: #5a2b2b;
+  color: #ffb3b3;
+  background: #241618;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel) 0%, #151820 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 3px rgba(139, 149, 167, 0.12);
+}
+
+.dot.ok {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(55, 201, 139, 0.16);
+}
+
+.dot.wait {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px rgba(240, 181, 74, 0.16);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hint {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.hint strong {
+  color: var(--text);
+}
+
+.pairing-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 6px;
+}
+
+.pairing-code {
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 34px;
+  letter-spacing: 8px;
+  font-weight: 700;
+  color: #dbe7ff;
+  background: #101624;
+  border: 1px dashed #35507d;
+  border-radius: 12px;
+  padding: 14px 20px;
+  min-width: 320px;
+  text-align: center;
+  user-select: all;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px 14px;
+  margin: 0 0 14px;
+}
+
+.kv dt {
+  color: var(--muted);
+}
+
+.kv dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+.mono {
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.models {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.model {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #141821;
+}
+
+.model-name {
+  font-weight: 600;
+}
+
+.model-code {
+  color: var(--muted);
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.model-caps {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.logs-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+}
+
+.logs {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  background: #0d1118;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  color: #b9c4d6;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.foot {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}

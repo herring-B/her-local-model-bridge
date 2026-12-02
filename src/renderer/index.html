@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地模型桥</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <div class="brand">本地模型桥</div>
+          <div class="sub" id="version">v-</div>
+        </div>
+        <div class="actions">
+          <button id="open-doubao" class="ghost" type="button">豆包登录窗口</button>
+          <button id="refresh" class="ghost" type="button">刷新</button>
+          <button id="open-log" class="ghost" type="button">打开日志</button>
+        </div>
+      </header>
+
+      <section class="card status-card">
+        <div class="status-line">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">读取中…</span>
+          <span class="spacer"></span>
+          <span id="busy" class="muted"></span>
+        </div>
+
+        <div id="pairing-panel">
+          <p class="hint">
+            在平台的<strong>视频提示词页 → 模型选择 → 连接本地程序</strong>中输入下面的配对码：
+          </p>
+          <div class="pairing-row">
+            <div id="pairing-code" class="pairing-code">--------</div>
+            <button id="rotate-code" class="ghost" type="button">换一个</button>
+          </div>
+          <p class="hint">
+            配对码由本工具生成并在本机校验，平台不会保存它。配对码 10 分钟内有效、一次性。
+          </p>
+        </div>
+
+        <div id="paired-panel" class="hidden">
+          <dl class="kv">
+            <dt>设备</dt><dd id="device-name">-</dd>
+            <dt>设备 ID</dt><dd id="device-id" class="mono">-</dd>
+            <dt>平台来源</dt><dd id="platform-origin" class="mono">-</dd>
+            <dt>API 地址</dt><dd id="api-base" class="mono">-</dd>
+            <dt>配对时间</dt><dd id="paired-at">-</dd>
+          </dl>
+          <div class="actions">
+            <button id="repair" class="ghost" type="button">重新配对</button>
+            <button id="unpair" class="danger" type="button">解除绑定</button>
+          </div>
+        </div>
+
+        <p class="hint mono" id="port-line">本地服务：127.0.0.1:-</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">本机模型</div>
+        <div id="models" class="models empty">加载中…</div>
+      </section>
+
+      <section class="card logs-card">
+        <div class="card-title">运行日志</div>
+        <pre id="logs" class="logs">-</pre>
+      </section>
+
+      <footer class="foot">
+        本工具是独立的开源程序，用户自行运行；生成内容与所使用的第三方服务由用户自行负责。
+      </footer>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

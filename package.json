@@ -1,0 +1,25 @@
+{
+  "name": "local-model-bridge",
+  "version": "0.1.0",
+  "description": "本地模型桥：把用户本机的模型能力接入兼容「本地模型桥协议」的平台（开源工具）",
+  "main": "dist/main/index.js",
+  "license": "MIT",
+  "private": false,
+  "author": "Local Model Bridge contributors",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-renderer.mjs",
+    "start": "npm run build && electron .",
+    "dev": "tsc -w -p tsconfig.json",
+    "test": "npm run build && node --test test/server.test.js",
+    "dist": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^45.2.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.6.2"
+  }
+}
